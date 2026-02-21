@@ -1,0 +1,33 @@
+<h1>Event Registration</h1>
+
+<p>Total Events: {{ events.length }}</p>
+
+<div *ngFor="let event of events" style="border:1px solid #ccc; padding:15px; margin-bottom:15px;">
+  
+  <h3>{{ event.title }}</h3>
+  
+  <p><strong>Date:</strong> {{ event.eventDate | date:'medium' }}</p>
+  
+  <p><strong>Max Seats:</strong> {{ event.maxSeats }}</p>
+  
+  <p><strong>Available Seats:</strong> {{ event.availableSeats }}</p>
+
+  <div *ngIf="event.availableSeats > 0; else fullBlock">
+    
+    <h4>Register</h4>
+    
+    <input type="text" placeholder="Name" [(ngModel)]="event.tempName">
+    <br><br>
+    
+    <input type="email" placeholder="Email" [(ngModel)]="event.tempEmail">
+    <br><br>
+    
+    <button (click)="register(event)">Register</button>
+
+  </div>
+
+  <ng-template #fullBlock>
+    <p style="color:red;"><strong>Seats Full</strong></p>
+  </ng-template>
+
+</div>
